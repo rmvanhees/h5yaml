@@ -448,7 +448,7 @@ class TemplateNc(Template):
 def main() -> None:  # no cover: start
     """..."""
     yaml_dir = Path.home() / "git" / "h5yaml" / "src" / "h5yaml" / "Data"
-    aa = TemplateNc(yaml_dir / "nc_testing.yaml")
+    aa = TemplateNc(yaml_dir / "nc_testing.yml")
 
     aa.to_disk(aa.diskless(), "file_nc_create2.nc")
 

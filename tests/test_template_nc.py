@@ -37,8 +37,8 @@ class TestTemplateNc:
 
     _res = TemplateNc(
         [
-            files("h5yaml.Data") / "nc_testing.yaml",
-            files("h5yaml.Data") / "h5_global_attrs.yaml",
+            files("h5yaml.Data") / "nc_testing.yml",
+            files("h5yaml.Data") / "h5_global_attrs.yml",
         ]
     )
     NC_DEF = _res.asdict
@@ -46,7 +46,7 @@ class TestTemplateNc:
 
     def test_exceptions(self: TestTemplateNc) -> None:
         """Unit-test for class exeptions."""
-        yaml_path = files("h5yaml.Data") / "h5_testing.yaml"
+        yaml_path = files("h5yaml.Data") / "h5_testing.yml"
 
         # raise an exception because netCDF4 can not have vlen of compound data
         with pytest.raises(ValueError, match=r".*vlen with compounds") as excinfo:
@@ -72,13 +72,13 @@ class TestTemplateNc:
         assert f"failed to create {l1a_name}" in str(excinfo)
 
         # raise exception because the YAML file contains errors
-        yaml_path = files("h5yaml.Data") / "h5_unsupported.yaml"
+        yaml_path = files("h5yaml.Data") / "h5_unsupported.yml"
         with pytest.raises(ValueError, match=r".* unlimited dimension") as excinfo:
             _ = TemplateNc(yaml_path).diskless()
         assert "more than one unlimited dimension" in str(excinfo)
 
         # run a sucessful test with method create()
-        yaml_path = files("h5yaml.Data") / "nc_testing.yaml"
+        yaml_path = files("h5yaml.Data") / "nc_testing.yml"
         l1a_name = Path("tmp_test.nc")
         TemplateNc(yaml_path).create(l1a_name)
         l1a_name.unlink()

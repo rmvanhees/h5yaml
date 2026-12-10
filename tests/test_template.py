@@ -36,22 +36,22 @@ class TestTemplate:
         """Unit-test for class exeptions."""
         res = Template(
             [
-                files("h5yaml.Data") / "h5_testing.yaml",
-                files("h5yaml.Data") / "h5_global_attrs.yaml",
+                files("h5yaml.Data") / "h5_testing.yml",
+                files("h5yaml.Data") / "h5_global_attrs.yml",
             ]
         )
-        res = Template(files("h5yaml.Data") / "nc_testing.yaml")
-        res = Template(str(files("h5yaml.Data") / "h5_unsupported.yaml"))
+        res = Template(files("h5yaml.Data") / "nc_testing.yml")
+        res = Template(str(files("h5yaml.Data") / "h5_unsupported.yml"))
         assert isinstance(repr(res), str)
 
         # raise exception because YAML file can not be found
         with pytest.raises((FileNotFoundError, RuntimeError)) as excinfo:
-            res = Template(files("h5yaml.Data") / "h5_testing2.yaml")
+            res = Template(files("h5yaml.Data") / "h5_testing2.yml")
         assert "Fails to access" in str(excinfo)
 
     def test_set_dims(self: TestTemplate) -> None:
         """Unit-test when unlimited dimensions are fixed."""
-        res = Template([files("h5yaml.Data") / "nc_testing.yaml"])
+        res = Template([files("h5yaml.Data") / "nc_testing.yml"])
         if not ("time" in res.dimensions and res.dimensions["time"]["_size"] <= 0):
             raise ValueError("Can not test method set_dims()")
         res.set_dims({"time": 128})
