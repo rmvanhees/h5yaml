@@ -468,7 +468,7 @@ class TemplateH5(Template):
 def main() -> None:
     """..."""
     yaml_dir = Path.home() / "git" / "h5yaml" / "src" / "h5yaml" / "Data"
-    aa = TemplateH5(yaml_dir / "h5_testing.yml")
+    aa = TemplateH5(yaml_dir / "h5_testing.yaml")
     aa.to_disk(aa.diskless(), "file_h5_create2.h5")
 
 

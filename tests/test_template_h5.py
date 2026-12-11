@@ -36,8 +36,8 @@ class TestTemplateH5:
 
     _res = TemplateH5(
         [
-            files("h5yaml.Data") / "h5_testing.yml",
-            files("h5yaml.Data") / "h5_global_attrs.yml",
+            files("h5yaml.Data") / "h5_testing.yaml",
+            files("h5yaml.Data") / "h5_global_attrs.yaml",
         ]
     )
     H5_DEF = _res.asdict
@@ -45,7 +45,7 @@ class TestTemplateH5:
 
     def test_exceptions(self: TestTemplateH5) -> None:
         """Unit-test for class exeptions."""
-        yaml_path = files("h5yaml.Data") / "h5_testing.yml"
+        yaml_path = files("h5yaml.Data") / "h5_testing.yaml"
         # raise an exception because folder does not exist (str)
         l1a_name = "/this/folder/does/not/exists/test.h5"
         with pytest.raises(FileNotFoundError, match=r"[Errno 2] .*") as excinfo:
@@ -65,13 +65,13 @@ class TestTemplateH5:
         assert f"failed to create {l1a_name}" in str(excinfo.value)
 
         # raise exception because the YAML file contains errors
-        yaml_path = files("h5yaml.Data") / "h5_unsupported.yml"
+        yaml_path = files("h5yaml.Data") / "h5_unsupported.yaml"
         with pytest.raises(ValueError, match=r".* unlimited dimension") as excinfo:
             _ = TemplateH5(yaml_path).diskless()
         assert "has more than one unlimited dimension" in str(excinfo.value)
 
         # run a sucessful test with method create()
-        yaml_path = files("h5yaml.Data") / "h5_testing.yml"
+        yaml_path = files("h5yaml.Data") / "h5_testing.yaml"
         l1a_name = Path("tmp_test.h5")
         TemplateH5(yaml_path).create(l1a_name)
         l1a_name.unlink()
