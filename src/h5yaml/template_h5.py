@@ -173,6 +173,9 @@ class TemplateH5(Template):
 
         """
         for key, val in self.dimensions.items():
+            if key in fid:
+                raise ValueError(f"dimension {key!r} already exists")
+
             fillvalue = None
             if "_FillValue" in val:
                 fillvalue = np.nan if val["_FillValue"] == "NaN" else val["_FillValue"]
@@ -363,6 +366,9 @@ class TemplateH5(Template):
 
         """
         for key, val in self.variables.items():
+            if key in fid:
+                raise ValueError(f"variable {key!r} already exists")
+
             # create variable
             if val["_dims"][0] == "scalar":
                 dset = fid.create_dataset(**self.__var_scalar(fid, key, val))
